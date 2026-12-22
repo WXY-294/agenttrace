@@ -1,0 +1,24 @@
+# AgentTrace 任务集
+#
+# 格式: id | 目标 | 意图关键词 | 目标工具 | 期望参数 | 后续工具 | 后续参数 | 携带参数 | 携带取值 | 干扰工具 | 分类
+#   意图关键词用 ; 分隔，参数用 ; 分隔（形如 名=值）
+#   后续工具为 - 表示单步任务
+#
+# 覆盖的任务类型:
+#   单步检索 / 单步查询 / 单步读取 / 单步配置 / 单步通知 / 单步工单
+#   多步串联（先查后做）
+#   含可选参数的任务（检验默认值是否被用上）
+#   含取值范围的任务（检验枚举校验）
+
+t01 | 请检索文档库中关于重排权重的配置说明 | 检索;文档 | search_docs | query=重排权重 | - | - | - | - | query_db | 检索
+t02 | 查询数据库里 users 表的记录 | 查询;数据库 | query_db | table=users | - | - | - | - | search_docs | 查询
+t03 | 读取文档 doc-9 的完整内容 | 读取;文档 | read_doc | docId=doc-9 | - | - | - | - | search_docs | 读取
+t04 | 获取 feature-x 这个配置项的当前值 | 获取;配置 | get_config | key=feature-x | - | - | - | - | query_db | 配置
+t05 | 给 zhang@example.com 发送一封主题为发布计划的邮件 | 发送;邮件 | send_email | to=zhang@example.com;subject=发布计划 | - | - | - | - | create_ticket | 通知
+t06 | 创建一个标题为登录失败优先级为 high 的工单 | 创建;工单 | create_ticket | title=登录失败;priority=high | - | - | - | - | send_email | 工单
+t07 | 在文档库中检索部署说明，然后读取该文档的全文 | 检索;文档 | search_docs | query=部署说明 | read_doc | docId=doc-9 | docId | doc-9 | query_db | 多步
+t08 | 先在数据库中查询 users 表拿到邮箱，再给该用户发送通知邮件 | 查询;数据库 | query_db | table=users | send_email | to=zhang@example.com;subject=通知邮件 | to | zhang@example.com | search_docs | 多步
+t09 | 检索文档库中的接口约定，并把结果发送给 zhang@example.com | 检索;文档 | search_docs | query=接口约定 | send_email | to=zhang@example.com;subject=接口约定 | to | zhang@example.com | query_db | 多步
+t10 | 获取 feature-y 配置项，然后把它登记成一个工单 | 获取;配置 | get_config | key=feature-y | create_ticket | title=feature-y;priority=medium | title | feature-y | query_db | 多步
+t11 | 请检索文档库中关于分块策略的内容，取回前 3 条结果 | 检索;文档 | search_docs | query=分块策略 | - | - | - | - | query_db | 检索
+t12 | 创建一个标题为接口超时优先级为 low 的工单 | 创建;工单 | create_ticket | title=接口超时;priority=low | - | - | - | - | send_email | 工单
