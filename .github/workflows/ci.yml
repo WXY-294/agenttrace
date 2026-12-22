@@ -30,3 +30,16 @@ jobs:
       - name: Run the tool-description ablation
         run: |
           java -jar build/agenttrace.jar ab --tools ./corpus/tools.tsv --tasks ./corpus/tasks.tsv
+
+  llm-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run real-model harness tests (no API calls)
+        run: python -m unittest llm.test_run_ab -v

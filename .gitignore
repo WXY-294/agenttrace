@@ -22,3 +22,8 @@ desktop.ini
 *.log
 *.tmp
 *.bak
+
+# Python（真实模型实验脚本）
+__pycache__/
+*.pyc
+.secrets/

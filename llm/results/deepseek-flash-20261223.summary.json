@@ -1,0 +1,270 @@
+{
+  "metadata": {
+    "run_id": "deepseek-flash-20261223",
+    "runner_version": "0.1",
+    "model": "deepseek-flash",
+    "api_base": "https://api.deepseek.com",
+    "created_at": "2026-12-22T17:23:22Z",
+    "repeats": 3,
+    "max_steps": 6,
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "task_ids": [
+      "t01",
+      "t02",
+      "t03",
+      "t04",
+      "t05",
+      "t06",
+      "t07",
+      "t08",
+      "t09",
+      "t10",
+      "t11",
+      "t12"
+    ],
+    "system_prompt": "你是一个使用工具完成任务的中文助手。\n请根据用户任务选择工具并填写参数。一次只调用一个工具。\n工具返回结果后，判断任务是否已经完成；完成则用一句简短的话结束，不再调用工具。\n只调用完成任务所必需的工具，避免不必要的额外调用。\n不要重复已经成功的工具调用；如果任务还需要后续步骤，请继续调用后续工具。\n不要编造工具没有返回的信息。"
+  },
+  "schemes": {
+    "A": {
+      "episodes": 36,
+      "completion_rate": 0.0,
+      "one_shot_rate": 0.0,
+      "tool_selection_accuracy": 0.5786516853932584,
+      "argument_accuracy": 0.0,
+      "average_steps": 5.944444444444445,
+      "average_tokens": 4628.194444444444,
+      "average_prompt_tokens": 3987.277777777778,
+      "average_completion_tokens": 640.9166666666666,
+      "average_api_calls": 5.111111111111111,
+      "average_latency_seconds": 4.752305555555555,
+      "repeats": 3,
+      "mean": {
+        "completion_rate": 0.0,
+        "one_shot_rate": 0.0,
+        "tool_selection_accuracy": 0.5798941798941799,
+        "argument_accuracy": 0.0,
+        "average_steps": 5.944444444444445,
+        "average_tokens": 4628.194444444444,
+        "average_latency_seconds": 4.752305555555555
+      },
+      "stdev": {
+        "completion_rate": 0.0,
+        "one_shot_rate": 0.0,
+        "tool_selection_accuracy": 0.03482430195112029,
+        "argument_accuracy": 0.0,
+        "average_steps": 0.6787106512705897,
+        "average_tokens": 682.4124197639932,
+        "average_latency_seconds": 0.7172498805881421
+      },
+      "first_failure_modes": {
+        "ARGUMENT_MISSING": 35,
+        "TOOL_MISSELECTED": 1
+      },
+      "per_repeat": [
+        {
+          "episodes": 12,
+          "completion_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "tool_selection_accuracy": 0.5396825396825397,
+          "argument_accuracy": 0.0,
+          "average_steps": 6.25,
+          "average_tokens": 4831.75,
+          "average_prompt_tokens": 4190.5,
+          "average_completion_tokens": 641.25,
+          "average_api_calls": 5.25,
+          "average_latency_seconds": 4.5289166666666665,
+          "repeat": 1
+        },
+        {
+          "episodes": 12,
+          "completion_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "tool_selection_accuracy": 0.6,
+          "argument_accuracy": 0.0,
+          "average_steps": 6.416666666666667,
+          "average_tokens": 5185.666666666667,
+          "average_prompt_tokens": 4474.416666666667,
+          "average_completion_tokens": 711.25,
+          "average_api_calls": 5.666666666666667,
+          "average_latency_seconds": 5.554666666666667,
+          "repeat": 2
+        },
+        {
+          "episodes": 12,
+          "completion_rate": 0.0,
+          "one_shot_rate": 0.0,
+          "tool_selection_accuracy": 0.6,
+          "argument_accuracy": 0.0,
+          "average_steps": 5.166666666666667,
+          "average_tokens": 3867.1666666666665,
+          "average_prompt_tokens": 3296.9166666666665,
+          "average_completion_tokens": 570.25,
+          "average_api_calls": 4.416666666666667,
+          "average_latency_seconds": 4.173333333333333,
+          "repeat": 3
+        }
+      ]
+    },
+    "B": {
+      "episodes": 36,
+      "completion_rate": 0.9722222222222222,
+      "one_shot_rate": 0.9166666666666666,
+      "tool_selection_accuracy": 0.9433962264150944,
+      "argument_accuracy": 0.9433962264150944,
+      "average_steps": 2.4722222222222223,
+      "average_tokens": 1387.9166666666667,
+      "average_prompt_tokens": 1232.1944444444443,
+      "average_completion_tokens": 155.72222222222223,
+      "average_api_calls": 1.5,
+      "average_latency_seconds": 1.2352222222222222,
+      "repeats": 3,
+      "mean": {
+        "completion_rate": 0.9722222222222222,
+        "one_shot_rate": 0.9166666666666666,
+        "tool_selection_accuracy": 0.9433551198257081,
+        "argument_accuracy": 0.9433551198257081,
+        "average_steps": 2.4722222222222223,
+        "average_tokens": 1387.9166666666667,
+        "average_latency_seconds": 1.2352222222222222
+      },
+      "stdev": {
+        "completion_rate": 0.048112522432468836,
+        "one_shot_rate": 0.0,
+        "tool_selection_accuracy": 0.0018867655855870056,
+        "argument_accuracy": 0.0018867655855870056,
+        "average_steps": 0.0481125224324689,
+        "average_tokens": 102.82397985554407,
+        "average_latency_seconds": 0.21444732475037445
+      },
+      "first_failure_modes": {
+        "NONE": 33,
+        "TOOL_MISSELECTED": 3
+      },
+      "per_repeat": [
+        {
+          "episodes": 12,
+          "completion_rate": 0.9166666666666666,
+          "one_shot_rate": 0.9166666666666666,
+          "tool_selection_accuracy": 0.9444444444444444,
+          "argument_accuracy": 0.9444444444444444,
+          "average_steps": 2.5,
+          "average_tokens": 1484.75,
+          "average_prompt_tokens": 1319.25,
+          "average_completion_tokens": 165.5,
+          "average_api_calls": 1.5833333333333333,
+          "average_latency_seconds": 1.4809166666666667,
+          "repeat": 1
+        },
+        {
+          "episodes": 12,
+          "completion_rate": 1.0,
+          "one_shot_rate": 0.9166666666666666,
+          "tool_selection_accuracy": 0.9411764705882353,
+          "argument_accuracy": 0.9411764705882353,
+          "average_steps": 2.4166666666666665,
+          "average_tokens": 1280.0,
+          "average_prompt_tokens": 1141.1666666666667,
+          "average_completion_tokens": 138.83333333333334,
+          "average_api_calls": 1.4166666666666667,
+          "average_latency_seconds": 1.0856666666666668,
+          "repeat": 2
+        },
+        {
+          "episodes": 12,
+          "completion_rate": 1.0,
+          "one_shot_rate": 0.9166666666666666,
+          "tool_selection_accuracy": 0.9444444444444444,
+          "argument_accuracy": 0.9444444444444444,
+          "average_steps": 2.5,
+          "average_tokens": 1399.0,
+          "average_prompt_tokens": 1236.1666666666667,
+          "average_completion_tokens": 162.83333333333334,
+          "average_api_calls": 1.5,
+          "average_latency_seconds": 1.1390833333333334,
+          "repeat": 3
+        }
+      ]
+    },
+    "C": {
+      "episodes": 36,
+      "completion_rate": 1.0,
+      "one_shot_rate": 0.9166666666666666,
+      "tool_selection_accuracy": 1.0,
+      "argument_accuracy": 0.9411764705882353,
+      "average_steps": 2.4166666666666665,
+      "average_tokens": 1425.5555555555557,
+      "average_prompt_tokens": 1289.9722222222222,
+      "average_completion_tokens": 135.58333333333334,
+      "average_api_calls": 1.4166666666666667,
+      "average_latency_seconds": 1.1351944444444444,
+      "repeats": 3,
+      "mean": {
+        "completion_rate": 1.0,
+        "one_shot_rate": 0.9166666666666666,
+        "tool_selection_accuracy": 1.0,
+        "argument_accuracy": 0.9411764705882353,
+        "average_steps": 2.4166666666666665,
+        "average_tokens": 1425.5555555555554,
+        "average_latency_seconds": 1.1351944444444444
+      },
+      "stdev": {
+        "completion_rate": 0.0,
+        "one_shot_rate": 0.0,
+        "tool_selection_accuracy": 0.0,
+        "argument_accuracy": 0.0,
+        "average_steps": 0.0,
+        "average_tokens": 14.803653202778982,
+        "average_latency_seconds": 0.0920251450138212
+      },
+      "first_failure_modes": {
+        "NONE": 33,
+        "ARGUMENT_INVALID": 3
+      },
+      "per_repeat": [
+        {
+          "episodes": 12,
+          "completion_rate": 1.0,
+          "one_shot_rate": 0.9166666666666666,
+          "tool_selection_accuracy": 1.0,
+          "argument_accuracy": 0.9411764705882353,
+          "average_steps": 2.4166666666666665,
+          "average_tokens": 1429.0,
+          "average_prompt_tokens": 1292.75,
+          "average_completion_tokens": 136.25,
+          "average_api_calls": 1.4166666666666667,
+          "average_latency_seconds": 1.2401666666666666,
+          "repeat": 1
+        },
+        {
+          "episodes": 12,
+          "completion_rate": 1.0,
+          "one_shot_rate": 0.9166666666666666,
+          "tool_selection_accuracy": 1.0,
+          "argument_accuracy": 0.9411764705882353,
+          "average_steps": 2.4166666666666665,
+          "average_tokens": 1438.3333333333333,
+          "average_prompt_tokens": 1290.5,
+          "average_completion_tokens": 147.83333333333334,
+          "average_api_calls": 1.4166666666666667,
+          "average_latency_seconds": 1.097,
+          "repeat": 2
+        },
+        {
+          "episodes": 12,
+          "completion_rate": 1.0,
+          "one_shot_rate": 0.9166666666666666,
+          "tool_selection_accuracy": 1.0,
+          "argument_accuracy": 0.9411764705882353,
+          "average_steps": 2.4166666666666665,
+          "average_tokens": 1409.3333333333333,
+          "average_prompt_tokens": 1286.6666666666667,
+          "average_completion_tokens": 122.66666666666667,
+          "average_api_calls": 1.4166666666666667,
+          "average_latency_seconds": 1.0684166666666666,
+          "repeat": 3
+        }
+      ]
+    }
+  }
+}
