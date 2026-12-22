@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentTrace 工具描述对照实验</title>
+<style>
+:root {
+  --bg: #0d1117; --surface: #161b22; --border: #30363d;
+  --text: #e6edf3; --muted: #8b949e; --accent: #58a6ff; --good: #3fb950;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.65; }
+.hero { padding:48px 32px 36px; border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,#161b22 0%,#0d1117 100%); }
+.badge { display:inline-block; padding:3px 12px; border:1px solid var(--border);
+  border-radius:999px; font-size:13px; color:var(--accent); margin-bottom:14px; }
+.hero h1 { margin:0 0 8px; font-size:30px; }
+.subtitle { margin:0; color:var(--muted); font-size:15px; }
+main { max-width:1080px; margin:0 auto; padding:28px 32px 56px; }
+.card { background:var(--surface); border:1px solid var(--border);
+  border-radius:10px; padding:22px 24px; margin-bottom:22px; }
+.card h2 { margin:0 0 16px; font-size:18px; }
+.card h3 { margin:20px 0 10px; font-size:15px; color:var(--muted); }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th,td { padding:9px 12px; text-align:right; border-bottom:1px solid var(--border); }
+th { color:var(--muted); font-weight:600; font-size:13px; }
+th:first-child,td:first-child { text-align:left; }
+tbody tr:last-child td { border-bottom:none; }
+td.num { font-variant-numeric:tabular-nums;
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+td.good { color:var(--good); font-weight:600; }
+td.label { font-weight:600; }
+td.remedy { text-align:left; color:var(--muted); font-size:13px; }
+.note { margin:14px 0 0; font-size:13px; color:var(--muted); }
+.findings { margin:0; padding-left:22px; }
+.findings li { margin-bottom:10px; }
+footer { border-top:1px solid var(--border); padding:22px 32px;
+  text-align:center; color:var(--muted); font-size:13px; }
+footer strong { color:var(--accent); }
+@media (max-width:720px){ main{padding:20px 16px 40px} .hero{padding:34px 18px 26px}
+  .hero h1{font-size:23px} table{font-size:12px} th,td{padding:8px 6px} }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="badge">AgentTrace</div>
+  <h1>AgentTrace 工具描述对照实验</h1>
+  <p class="subtitle">工具描述质量如何决定 Agent 表现 —— 一次可复现的对照实验</p>
+</header>
+<main>
+<section class="card">
+  <h2>对照实验结果</h2>
+  <table>
+    <thead>
+      <tr><th>方案</th><th>成功率</th><th>工具选择准确率</th><th>参数准确率</th><th>平均步数</th><th>平均 token</th><th>症状/根因</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="label">A</td><td class="num">0.000</td><td class="num good">1.000</td><td class="num">0.000</td><td class="num">5.3</td><td class="num">63</td><td class="num">4.3</td></tr>
+      <tr><td class="label">B</td><td class="num good">1.000</td><td class="num good">1.000</td><td class="num good">1.000</td><td class="num">2.3</td><td class="num">75</td><td class="num">0.0</td></tr>
+      <tr><td class="label">C</td><td class="num">0.500</td><td class="num">0.355</td><td class="num">0.258</td><td class="num">3.6</td><td class="num">154</td><td class="num">3.8</td></tr>
+    </tbody>
+  </table>
+  <p class="note">三套方案的工具名、参数与行为完全相同，唯一变量是描述的写法。成功率跨度 100.0%。</p>
+</section>
+<section class="card">
+  <h2>根因分布</h2>
+  <h3>A</h3>
+  <table>
+    <thead>
+      <tr><th>根因</th><th>数量</th><th>改进方向</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="label">参数缺失</td><td class="num">12</td><td class="remedy">为参数标注类型并给出默认值，让 Agent 无需猜测</td></tr>
+    </tbody>
+  </table>
+  <h3>B</h3>
+  <p class="note">全部任务成功，无失败根因。</p>
+  <h3>C</h3>
+  <table>
+    <thead>
+      <tr><th>根因</th><th>数量</th><th>改进方向</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="label">工具选错</td><td class="num">5</td><td class="remedy">在工具描述里补上意图关键词，与任务描述用同一套措辞</td></tr>
+      <tr><td class="label">参数缺失</td><td class="num">1</td><td class="remedy">为参数标注类型并给出默认值，让 Agent 无需猜测</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="card">
+  <h2>结论</h2>
+  <ul class="findings">
+    <li>工具选择准确率：A 100% vs C 35% —— 描述里是否出现任务的意图关键词，直接决定 Agent 能否认出该用哪个工具</li>
+    <li>参数准确率：B 100% vs A 0% —— 参数有没有类型、默认值与取值范围，决定 Agent 是能填对还是只能瞎猜</li>
+    <li>描述最长的方案是 C（560 字），但最优是 B —— 篇幅本身不是质量，关键词被无关内容稀释反而会拉低选择准确率</li>
+  </ul>
+  <p class="note">最优方案：<strong>B</strong></p>
+</section>
+</main>
+<footer>
+  <p>由 <strong>AgentTrace</strong> 生成</p>
+</footer>
+</body>
+</html>
