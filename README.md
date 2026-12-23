@@ -12,6 +12,8 @@
 
 ![AgentTrace 实际运行输出](docs/demo.png)
 
+[在线报告（模拟器基线）](https://wxy-294.github.io/agenttrace/)
+
 ---
 
 ## 结论先看
